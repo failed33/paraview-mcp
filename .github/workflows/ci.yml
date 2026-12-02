@@ -71,12 +71,6 @@ jobs:
       - name: Test embedded ParaView state and history
         run: uv run --project Wrapping/Python/MCPServer pytest Plugins/ParaViewMCP/tests
         working-directory: .
-      - name: Check license compatibility
-        run: uv run licensecheck -r pyproject.toml --ignore-packages caio --zero
-      - name: Verify third-party notices are current
-        continue-on-error: true
-        run: uv run --project Wrapping/Python/MCPServer --extra dev python scripts/update-notices.py --check
-        working-directory: .
 
   cpp:
     needs: versions

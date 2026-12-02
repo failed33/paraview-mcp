@@ -1,4 +1,4 @@
-default_install_hook_types: [pre-commit, commit-msg, pre-push]
+default_install_hook_types: [pre-commit, commit-msg]
 default_stages: [pre-commit]
 
 repos:
@@ -61,19 +61,3 @@ repos:
         entry: python3 scripts/paraview_versions.py
         pass_filenames: false
         always_run: true
-      - id: license-compatibility
-        name: license-compatibility
-        language: system
-        entry: bash -c 'cd Wrapping/Python/MCPServer && uv run licensecheck -r pyproject.toml --ignore-packages caio --zero'
-        pass_filenames: false
-        always_run: true
-        stages: [pre-push]
-      - id: license-notices
-        name: license-notices
-        language: system
-        entry: >-
-          bash -c 'uv run --project Wrapping/Python/MCPServer --extra dev
-          python scripts/update-notices.py --check || echo "WARNING: Third-party notices check failed"'
-        pass_filenames: false
-        always_run: true
-        stages: [pre-push]

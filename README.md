@@ -186,4 +186,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for build instructions, development setup
 
 ## License
 
-[MIT](LICENSE) — see [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) for dependency licenses.
+ParaView MCP is licensed under the [MIT License](LICENSE). The native plugin archives
+include [third-party notices](THIRD-PARTY-NOTICES.txt) for ParaView, VTK, and Qt.
