@@ -72,9 +72,8 @@ repos:
         name: license-notices
         language: system
         entry: >-
-          bash -c 'uv run --project Wrapping/Python/MCPServer python scripts/update-notices.py --check ||
-          echo "WARNING: THIRD-PARTY-NOTICES.txt is stale; run uv run --project
-          Wrapping/Python/MCPServer python scripts/update-notices.py"'
+          bash -c 'uv run --project Wrapping/Python/MCPServer --extra dev
+          python scripts/update-notices.py --check || echo "WARNING: Third-party notices check failed"'
         pass_filenames: false
         always_run: true
         stages: [pre-push]
