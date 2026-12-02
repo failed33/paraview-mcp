@@ -10,8 +10,8 @@ Platform-specific packages (with environment markers) are excluded so the
 output is identical on every OS.
 
 Usage:
-    uv run scripts/update-notices.py          # regenerate the file
-    uv run scripts/update-notices.py --check  # exit 1 if file is stale
+    uv run --project Wrapping/Python/MCPServer --extra dev python scripts/update-notices.py
+    uv run --project Wrapping/Python/MCPServer --extra dev python scripts/update-notices.py --check
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+from importlib.metadata import distribution
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -69,14 +70,7 @@ def get_python_licenses() -> list[dict[str, str]]:
     runtime_names = _get_runtime_package_names()
 
     result = subprocess.run(
-        [
-            "uv",
-            "run",
-            "pip-licenses",
-            "--format=json",
-            "--with-license-file",
-            "--no-license-path",
-        ],
+        ["uv", "run", "pip-licenses", "--format=json"],
         capture_output=True,
         text=True,
         check=True,
@@ -91,6 +85,21 @@ def get_python_licenses() -> list[dict[str, str]]:
         ],
         key=lambda p: p["Name"].lower(),
     )
+
+
+def _license_texts(name: str) -> list[str]:
+    # Read each recorded path directly. pip-licenses 6 matches paths by regex,
+    # which can return a different file for LICENSE when LICENSE.APACHE also exists.
+    texts: list[str] = []
+    for path in sorted(distribution(name).files or ()):
+        in_metadata = path.parts[0].endswith((".dist-info", ".egg-info"))
+        in_license_dir = in_metadata and path.parts[1:2] == ("licenses",)
+        has_license_name = path.name.lower().startswith(("license", "licence", "copying"))
+        if in_license_dir or (has_license_name and (in_metadata or len(path.parts) == 1)):
+            text = path.locate().read_text(encoding="utf-8", errors="backslashreplace").strip()
+            if text:
+                texts.append(text)
+    return texts
 
 
 def build_python_section(packages: list[dict[str, str]]) -> str:
@@ -108,21 +117,18 @@ def build_python_section(packages: list[dict[str, str]]) -> str:
     for pkg in packages:
         name = pkg["Name"]
         version = pkg["Version"]
-        license_id = pkg["License"]
-        license_text = pkg.get("LicenseText", "").strip()
+        # pip-licenses can emit multiple identifiers in a different order each run.
+        license_id = "; ".join(sorted(pkg["License"].split("; ")))
 
-        lines.append(
-            "------------------------------------------------------------------------"
-        )
+        lines.append("------------------------------------------------------------------------")
         lines.append(f"{name} {version} ({license_id})")
-        lines.append(
-            "------------------------------------------------------------------------"
-        )
-        if license_text and license_text != "UNKNOWN":
+        lines.append("------------------------------------------------------------------------")
+        for license_text in _license_texts(name):
             lines.append("")
-            # Strip trailing whitespace per line to match pre-commit hooks.
             for line in license_text.splitlines():
-                lines.append(line.rstrip())
+                line = line.rstrip()
+                # Git treats a bare seven-character RST heading underline as a conflict marker.
+                lines.append(f" {line}" if line == "=======" else line)
         lines.append("")
     return "\n".join(lines)
 
@@ -142,9 +148,7 @@ def main() -> int:
 
     if check_only:
         if not OUTPUT.exists():
-            print(
-                "THIRD-PARTY-NOTICES.txt does not exist. Run: uv run scripts/update-notices.py"
-            )
+            print("THIRD-PARTY-NOTICES.txt does not exist. Run: uv run scripts/update-notices.py")
             return 1
         current = OUTPUT.read_text()
         if current != content:

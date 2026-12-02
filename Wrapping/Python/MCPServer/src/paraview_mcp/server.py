@@ -15,7 +15,7 @@ import threading
 import time
 import uuid
 from collections import deque
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncGenerator, Callable, Sequence
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from typing import Any, TypeVar
@@ -101,7 +101,7 @@ class _CommandCoordinator:
         return len(self._waiters)
 
     @asynccontextmanager
-    async def command_slot(self) -> AsyncIterator[None]:
+    async def command_slot(self) -> AsyncGenerator[None]:
         waiter: object | None = None
         async with self._condition:
             self._raise_if_unavailable()
@@ -397,8 +397,8 @@ def _remaining_seconds(deadline: float) -> float:
     return remaining
 
 
-def _resolve_addresses(host: str, port: int, deadline: float) -> list[_AddressInfo]:
-    results: queue.Queue[list[_AddressInfo] | Exception] = queue.Queue(maxsize=1)
+def _resolve_addresses(host: str, port: int, deadline: float) -> Sequence[_AddressInfo]:
+    results: queue.Queue[Sequence[_AddressInfo] | Exception] = queue.Queue(maxsize=1)
 
     def resolve() -> None:
         try:
@@ -497,7 +497,7 @@ async def _run_paraview_command(
 
 
 @asynccontextmanager
-async def server_lifespan(server: FastMCP) -> AsyncIterator[dict[str, Any]]:
+async def server_lifespan(server: FastMCP) -> AsyncGenerator[dict[str, Any]]:
     """Manage startup/shutdown and eagerly validate the bridge configuration."""
     global _command_coordinator
 
@@ -642,7 +642,7 @@ async def get_screenshot(ctx: Context, width: int = 1600, height: int = 900) -> 
     """Capture the active render view as a PNG image."""
     result = await _run_paraview_command(
         "capture_screenshot",
-        {"width": int(width), "height": int(height)},
+        {"width": width, "height": height},
     )
     image_data = result.get("image_data")
     image_format = result.get("format", "png")
