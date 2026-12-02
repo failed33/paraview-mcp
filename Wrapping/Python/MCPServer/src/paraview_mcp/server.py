@@ -20,7 +20,8 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from typing import Any, TypeVar
 
-from fastmcp import Context, FastMCP
+from fastmcp import Context, FastMCP, Skill
+from fastmcp.skills.provider import SkillCatalogProvider
 from fastmcp.utilities.types import Image
 
 from . import __version__
@@ -527,7 +528,14 @@ async def server_lifespan(server: FastMCP) -> AsyncGenerator[dict[str, Any]]:
         logger.info("ParaView MCP server stopped")
 
 
-mcp = FastMCP("ParaViewMCP", version=__version__, lifespan=server_lifespan)
+mcp = FastMCP(
+    "ParaViewMCP",
+    version=__version__,
+    lifespan=server_lifespan,
+    providers=[
+        SkillCatalogProvider([Skill.from_package("paraview_mcp", "skills/paraview-reference")])
+    ],
+)
 
 
 def _to_pretty_json(payload: dict[str, Any]) -> str:
@@ -588,10 +596,14 @@ def _execution_message(result: dict[str, Any]) -> str:
 
 @mcp.tool()
 async def execute_paraview_code(ctx: Context, code: str) -> dict[str, object]:
-    """Execute Python code in ParaView. Break complex tasks into small steps.
+    """Execute Python in the live ParaView interpreter.
 
-    The session namespace persists across calls so variables survive between
-    invocations.  Use ``print()`` to inspect values.
+    Variables persist on the same bridge connection. Results include captured
+    output, diagnostics, request_status, and execution_status. If request_status
+    is outcome_unknown, inspect ParaView before retrying.
+
+    Args:
+        code: Python source to execute. Use print() to capture values in stdout.
     """
     try:
         result = await _run_paraview_command("execute_python", {"code": code})
@@ -632,14 +644,19 @@ async def execute_paraview_code(ctx: Context, code: str) -> dict[str, object]:
 
 @mcp.tool()
 async def get_pipeline_info(ctx: Context) -> str:
-    """Return a JSON snapshot of the current ParaView pipeline."""
+    """Return JSON text listing pipeline sources, proxy types, and available properties."""
     result = await _run_paraview_command("inspect_pipeline")
     return _to_pretty_json(result)
 
 
 @mcp.tool()
 async def get_screenshot(ctx: Context, width: int = 1600, height: int = 900) -> Image:
-    """Capture the active render view as a PNG image."""
+    """Capture the active ParaView render view as a PNG image.
+
+    Args:
+        width: Image width in pixels.
+        height: Image height in pixels.
+    """
     result = await _run_paraview_command(
         "capture_screenshot",
         {"width": width, "height": height},

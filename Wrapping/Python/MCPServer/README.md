@@ -9,7 +9,7 @@ It expects the ParaView-side C++ plugin to be loaded and listening first.
 ## Requirements
 
 - Python `>=3.13`
-- `fastmcp>=4.0.3,<5`
+- `fastmcp>=4.2.6,<5`
 
 ## Install
 
@@ -71,6 +71,12 @@ The public MCP tools remain:
 - `execute_paraview_code`
 - `get_pipeline_info`
 - `get_screenshot`
+
+## ParaView reference skill
+
+The package includes `skill://paraview-reference/SKILL.md`, a short reference for
+writing and debugging ParaView Python. Clients can discover it through the Skills
+extension on modern MCP connections or read it as an MCP resource on either protocol.
 
 ## Run
 

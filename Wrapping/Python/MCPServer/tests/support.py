@@ -16,6 +16,15 @@ def install_fastmcp_stub() -> None:
     class _Context:
         pass
 
+    class _Skill:
+        @classmethod
+        def from_package(cls, _package: str, _path: str) -> _Skill:
+            return cls()
+
+    class _SkillCatalogProvider:
+        def __init__(self, _skills: list[_Skill]) -> None:
+            pass
+
     class _Image:
         def __init__(self, data: bytes, format: str) -> None:
             self.data = data
@@ -48,12 +57,21 @@ def install_fastmcp_stub() -> None:
     utilities_module = types.ModuleType("fastmcp.utilities")
     utilities_module.types = types_module
 
-    # fastmcp top-level module (provides FastMCP, Context)
+    provider_module = types.ModuleType("fastmcp.skills.provider")
+    provider_module.SkillCatalogProvider = _SkillCatalogProvider
+
+    skills_module = types.ModuleType("fastmcp.skills")
+    skills_module.provider = provider_module
+
     fastmcp_module = types.ModuleType("fastmcp")
     fastmcp_module.FastMCP = _FastMCP
     fastmcp_module.Context = _Context
+    fastmcp_module.Skill = _Skill
+    fastmcp_module.skills = skills_module
     fastmcp_module.utilities = utilities_module
 
     sys.modules["fastmcp"] = fastmcp_module
+    sys.modules["fastmcp.skills"] = skills_module
+    sys.modules["fastmcp.skills.provider"] = provider_module
     sys.modules["fastmcp.utilities"] = utilities_module
     sys.modules["fastmcp.utilities.types"] = types_module
