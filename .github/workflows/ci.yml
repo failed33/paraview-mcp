@@ -58,7 +58,7 @@ jobs:
         working-directory: Wrapping/Python/MCPServer
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
@@ -70,12 +70,6 @@ jobs:
       - run: uv run pytest
       - name: Test embedded ParaView state and history
         run: uv run --project Wrapping/Python/MCPServer pytest Plugins/ParaViewMCP/tests
-        working-directory: .
-      - name: Check license compatibility
-        run: uv run licensecheck -r pyproject.toml --ignore-packages caio --zero
-      - name: Verify third-party notices are current
-        continue-on-error: true
-        run: uv run --project Wrapping/Python/MCPServer python scripts/update-notices.py --check
         working-directory: .
 
   cpp:

@@ -12,9 +12,6 @@
 
 Connect [ParaView](https://www.paraview.org/) to LLM assistants through the [Model Context Protocol](https://modelcontextprotocol.io/).
 
-The Python server is built with [FastMCP](https://gofastmcp.com/) 3.x. Support for the
-`2026-07-28` MCP specification is planned once FastMCP 4 reaches a stable release.
-
 `paraview-mcp-server` has two runtime parts:
 
 - a **ParaView plugin** (C++/Qt) that exposes a TCP bridge inside the ParaView GUI
@@ -189,4 +186,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for build instructions, development setup
 
 ## License
 
-[MIT](LICENSE) — see [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) for dependency licenses.
+ParaView MCP is licensed under the [MIT License](LICENSE). The native plugin archives
+include [third-party notices](THIRD-PARTY-NOTICES.txt) for ParaView, VTK, and Qt.
