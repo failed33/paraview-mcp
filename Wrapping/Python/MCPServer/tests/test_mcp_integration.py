@@ -182,6 +182,18 @@ class MCPIntegrationTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(client.server_info.version, _package_version)
             self.assertEqual(client.initialize_result is None, self.mode == "auto")
 
+    async def test_reference_skill_discovery_and_read(self):
+        skill_uri = "skill://paraview-reference/SKILL.md"
+        skills = importlib.import_module("fastmcp.skills")
+        extensions = [skills.SkillsClientExtension()] if self.mode == "auto" else []
+
+        async with _Client(self.server, mode=self.mode, extensions=extensions) as client:
+            entries = await client.list_skills() if extensions else await client.list_resources()
+            self.assertIn(skill_uri, {str(entry.uri) for entry in entries})
+            skill = await client.read_skill(skill_uri)
+
+        self.assertEqual(skill.name, "paraview-reference")
+
     async def test_tool_schemas_have_descriptions(self):
         """Every registered tool exposes a non-empty description."""
         async with _Client(self.server, mode=self.mode) as client:

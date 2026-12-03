@@ -160,6 +160,9 @@ Execution results include output, diagnostics, and separate request and Python s
 See [execution and state](Wrapping/Python/MCPServer/README.md#execution-and-state)
 for cancellation, timeouts, and recovery behavior.
 
+The [ParaView reference skill](Wrapping/Python/MCPServer/src/paraview_mcp/skills/paraview-reference/SKILL.md)
+points agents to common patterns and the relevant ParaView documentation.
+
 ## Design and Differences from ParaView_MCP
 
 This project follows the approach of [Blender-MCP](https://github.com/ahujasid/blender-mcp) and [Slicer-MCP](https://github.com/pieper/SlicerMCP), both of which give LLMs direct code execution inside their respective application runtimes.
