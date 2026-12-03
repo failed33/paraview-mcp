@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.2.6](https://github.com/failed33/paraview-mcp/compare/ParaViewMCP-v0.2.5...ParaViewMCP-v0.2.6) (2026-12-03)
+
+
+### Features
+
+* **server:** publish ParaView reference skill ([b96e127](https://github.com/failed33/paraview-mcp/commit/b96e127df5b93e777a855b264a5c09804d6ceac1))
+* **server:** publish ParaView reference skill ([1b90215](https://github.com/failed33/paraview-mcp/commit/1b90215692904fc1552f7bae415da6a10cd5a753))
+
+
+### Bug Fixes
+
+* **ci:** avoid built-in target macros in ParaView 5.13.3 ([210c3f0](https://github.com/failed33/paraview-mcp/commit/210c3f0e59809d175a30f3b1a3914b54b41f8c7c))
+* **ci:** backport VTK-m Clang fix for ParaView 5.13.3 ([9e24479](https://github.com/failed33/paraview-mcp/commit/9e244790eaa0600953eeb1f90793fc8201676aab))
+* **ci:** backport zlib macOS compiler fix for ParaView 5.13.3 ([6010989](https://github.com/failed33/paraview-mcp/commit/6010989f84990d1ac1377a62a404028bc205011d))
+* **ci:** replace generated notices with standard license files ([f78ac08](https://github.com/failed33/paraview-mcp/commit/f78ac08b8405fe40cab5bfa1382ab7e9ed467d0b))
+* **ci:** run notice generation in the server environment ([0c5f3d5](https://github.com/failed33/paraview-mcp/commit/0c5f3d5c387de2676da62dcc72e64ac0e17304ea))
+* **ci:** unblock dependency updates and release validation ([2a84a54](https://github.com/failed33/paraview-mcp/commit/2a84a540b59bf02505178d30e92527d26d5748ac))
+* **ci:** unblock dependency updates and release validation ([50825bf](https://github.com/failed33/paraview-mcp/commit/50825bf89a4ffd96674a878b42ec89f0ccd9c71e))
+* **ci:** update dependencies and repair native builds ([40754b3](https://github.com/failed33/paraview-mcp/commit/40754b3c79e77946fd0a4674b97cc014dce42470))
+* **ci:** update dependencies and repair native builds ([c36034c](https://github.com/failed33/paraview-mcp/commit/c36034caaa81f369b4c6f3f365b8d8a9cd9e4a36))
+* **ci:** use Xcode 16.2 for macOS ParaView 5.13.3 ([b822b80](https://github.com/failed33/paraview-mcp/commit/b822b80dcad45cd4acbc8f1ed2270a03e0503cac))
+
 ## [0.2.5](https://github.com/failed33/paraview-mcp/compare/ParaViewMCP-v0.2.4...ParaViewMCP-v0.2.5) (2026-10-24)
 
 
