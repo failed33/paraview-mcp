@@ -718,7 +718,7 @@ wheels = [
 
 [[package]]
 name = "paraview-mcp-server"
-version = "0.2.5"
+version = "0.2.6"
 source = { editable = "." }
 dependencies = [
     { name = "dnspython" },
